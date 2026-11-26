@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+</head>
+<body>
+  <header>
+    <h1>💰 Expense Tracker</h1>
+    <div class="userbox">
+      <span>Hi, {{ username }}</span>
+      <a href="/logout" class="btn small">Logout</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message hidden"></div>
+
+    <section class="cards">
+      <div class="card"><span>Total spent</span><strong id="totalAmount">₹0.00</strong></div>
+      <div class="card"><span>Expenses</span><strong id="totalCount">0</strong></div>
+      <div class="card"><span>Top category</span><strong id="topCategory">-</strong></div>
+    </section>
+
+    <section class="layout">
+      <!-- LEFT: forms -->
+      <aside>
+        <div class="panel">
+          <h2 id="formTitle">Add Expense</h2>
+          <form id="expenseForm">
+            <label>Title
+              <input type="text" id="title" required maxlength="150" placeholder="e.g. Lunch">
+            </label>
+            <label>Amount (₹)
+              <input type="number" id="amount" required min="0.01" step="0.01" placeholder="0.00">
+            </label>
+            <label>Date
+              <input type="date" id="expenseDate" required>
+            </label>
+            <label>Category
+              <select id="categorySelect" required></select>
+            </label>
+            <label>Notes
+              <textarea id="notes" rows="2" placeholder="Optional"></textarea>
+            </label>
+            <div class="row">
+              <button type="submit" id="saveBtn" class="btn primary">Add Expense</button>
+              <button type="button" id="cancelBtn" class="btn hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Add Category</h2>
+          <form id="categoryForm" class="row">
+            <input type="text" id="categoryName" required maxlength="100" placeholder="e.g. Food">
+            <button type="submit" class="btn primary">Add</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Spending by Category</h2>
+          <canvas id="chart" height="220"></canvas>
+          <p id="noChart" class="muted hidden">No data yet.</p>
+        </div>
+      </aside>
+
+      <!-- RIGHT: list -->
+      <section class="panel">
+        <h2>Expenses</h2>
+        <div class="filters">
+          <select id="filterCategory"></select>
+          <input type="date" id="filterStart" title="From date">
+          <input type="date" id="filterEnd" title="To date">
+          <button id="clearFilters" class="btn">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Title</th><th>Category</th>
+                <th class="num">Amount</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="expenseBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyMsg" class="muted hidden">No expenses found.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

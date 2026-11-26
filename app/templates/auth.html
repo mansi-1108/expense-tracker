@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "Login" if mode == "login" else "Register" }} - Expense Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1>💰 Expense Tracker</h1>
+    <h2>{{ "Login" if mode == "login" else "Create Account" }}</h2>
+
+    {% if error %}
+      <div class="message error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/{{ mode }}">
+      <label>Username
+        <input type="text" name="username" required minlength="3" maxlength="50" autofocus>
+      </label>
+      <label>Password
+        <input type="password" name="password" required minlength="6" maxlength="72">
+      </label>
+      <button type="submit" class="btn primary full">
+        {{ "Login" if mode == "login" else "Register" }}
+      </button>
+    </form>
+
+    <p class="switch">
+      {% if mode == "login" %}
+        No account? <a href="/register">Register</a>
+      {% else %}
+        Already have an account? <a href="/login">Login</a>
+      {% endif %}
+    </p>
+  </div>
+</body>
+</html>
